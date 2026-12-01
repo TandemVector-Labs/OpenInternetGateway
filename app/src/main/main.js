@@ -161,8 +161,9 @@ function registerIpc() {
   ipcMain.handle('gateway:openRelease', async () => {
     let url = 'https://github.com/GOD13emad/OpenInternetGateway/releases/latest';
     try { url = (await backend.updateInfo(false)).releaseUrl || url; } catch {}
-    await shell.openExternal(trustedReleaseUrl(url));
-    return { ok: true, url };
+    const openedUrl = trustedReleaseUrl(url);
+    await shell.openExternal(openedUrl);
+    return { ok: true, url: openedUrl };
   });
   ipcMain.handle('gateway:setTheme', (_e, theme) => {
     nativeTheme.themeSource = ['light', 'dark', 'system'].includes(theme) ? theme : 'system';

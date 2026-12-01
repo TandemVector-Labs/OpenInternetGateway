@@ -45,6 +45,8 @@ test('reject protocols, redirects, lookalikes, encoded paths and credentials', (
 test('gateway openRelease always passes an allowlisted link to Electron', () => {
   const main = fs.readFileSync(path.join(__dirname, '..', 'src', 'main', 'main.js'), 'utf8');
   assert.match(main, /require\(['"]\.\/release-url['"]\)/);
-  assert.match(main, /shell\.openExternal\(trustedReleaseUrl\(url\)\)/);
+  assert.match(main, /const openedUrl = trustedReleaseUrl\(url\)/);
+  assert.match(main, /shell\.openExternal\(openedUrl\)/);
+  assert.match(main, /return \{ ok: true, url: openedUrl \}/);
   assert.doesNotMatch(main, /shell\.openExternal\(url\)/);
 });
